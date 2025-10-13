@@ -50,6 +50,12 @@ public class MainActivity6 extends AppCompatActivity {
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             return;
         }
+        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, new android.location.LocationListener() {
+            @Override
+            public void onLocationChanged(@NonNull android.location.Location location) {
+
+            }
+        });
         gnssCallback = new GnssStatus.Callback() {
             @Override
             public void onSatelliteStatusChanged(@NonNull GnssStatus status) {
