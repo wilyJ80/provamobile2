@@ -6,6 +6,7 @@ import android.content.pm.PackageManager;
 import android.location.GnssStatus;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -17,6 +18,8 @@ public class MainActivity6 extends AppCompatActivity {
     private LocationManager locationManager;
     private GnssStatus.Callback gnssCallback;
     private GnssMapView gnssView;
+    private TextView satellitesInViewTv;
+    private TextView satellitesInFixTv;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +28,8 @@ public class MainActivity6 extends AppCompatActivity {
 
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         gnssView = findViewById(R.id.GNSSViewid);
+        satellitesInViewTv = findViewById(R.id.satellites_in_view);
+        satellitesInFixTv = findViewById(R.id.satellites_in_fix);
 
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, PERMISSION_REQUEST_LOCATION);
@@ -61,6 +66,15 @@ public class MainActivity6 extends AppCompatActivity {
             public void onSatelliteStatusChanged(@NonNull GnssStatus status) {
                 super.onSatelliteStatusChanged(status);
                 gnssView.newStatus(status);
+                int satellitesInView = status.getSatelliteCount();
+                int satellitesInFix = 0;
+                for (int i = 0; i < satellitesInView; i++) {
+                    if (status.usedInFix(i)) {
+                        satellitesInFix++;
+                    }
+                }
+                satellitesInViewTv.setText("Visible Satellites: " + satellitesInView);
+                satellitesInFixTv.setText("Satellites in Fix: " + satellitesInFix);
             }
         };
         locationManager.registerGnssStatusCallback(gnssCallback, null);
