@@ -70,11 +70,29 @@ public class MainActivity5 extends View {
         canvas.drawLine(computeXc(0), computeYc(-r), computeXc(0), computeYc(r), paint);
         canvas.drawLine(computeXc(-r), computeYc(0), computeXc(r), computeYc(0), paint);
 
-        paint.setColor(Color.RED);
         paint.setStyle(Paint.Style.FILL);
 
         if (gnssStatus!=null){
             for (int i= 0; i<gnssStatus.getSatelliteCount();i++){
+                int constellation = gnssStatus.getConstellationType(i);
+                switch (constellation) {
+                    case GnssStatus.CONSTELLATION_GPS:
+                        paint.setColor(Color.BLUE);
+                        break;
+                    case GnssStatus.CONSTELLATION_GLONASS:
+                        paint.setColor(Color.RED);
+                        break;
+                    case GnssStatus.CONSTELLATION_BEIDOU:
+                        paint.setColor(Color.GREEN);
+                        break;
+                    case GnssStatus.CONSTELLATION_GALILEO:
+                        paint.setColor(Color.YELLOW);
+                        break;
+                    default:
+                        paint.setColor(Color.GRAY);
+                        break;
+                }
+
                 float az = gnssStatus.getAzimuthDegrees(i);
                 float el=gnssStatus.getElevationDegrees(i);
                 float x = (float) (r*Math.cos(Math.toRadians(el))*Math.sin(Math.toRadians(az)));

@@ -1,21 +1,22 @@
 package com.example.myapplication;
 
+import android.Manifest;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.location.GnssStatus;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.widget.Toast;
 
-import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import androidx.core.app.ActivityCompat;
 
 public class MainActivity6 extends AppCompatActivity {
-    private static final int REQUEST_LOCATION_UPDATES=1;
+    private static final int PERMISSION_REQUEST_LOCATION = 1;
     private LocationManager locationManager;
-    GnssStatus.Callback gnssCallback;
-    MainActivity5 gnssView;
+    private GnssStatus.Callback gnssCallback;
+    private MainActivity5 gnssView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -25,6 +26,51 @@ public class MainActivity6 extends AppCompatActivity {
         locationManager = (LocationManager) getSystemService(Context.LOCATION_SERVICE);
         gnssView = findViewById(R.id.GNSSViewid);
 
-        // startGnssUpdate();
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, PERMISSION_REQUEST_LOCATION);
+        } else {
+            startGnssUpdates();
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == PERMISSION_REQUEST_LOCATION) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                startGnssUpdates();
+            } else {
+                Toast.makeText(this, "Location permission is required to see satellite data.", Toast.LENGTH_SHORT).show();
+                finish();
+            }
+        }
+    }
+
+    private void startGnssUpdates() {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        locationManager.requestLocationUpdates(LocationManager.GPS_PROVIDER, 1000, 0, new android.location.LocationListener() {
+            @Override
+            public void onLocationChanged(@NonNull android.location.Location location) {
+
+            }
+        });
+        gnssCallback = new GnssStatus.Callback() {
+            @Override
+            public void onSatelliteStatusChanged(@NonNull GnssStatus status) {
+                super.onSatelliteStatusChanged(status);
+                gnssView.newStatus(status);
+            }
+        };
+        locationManager.registerGnssStatusCallback(gnssCallback, null);
+    }
+
+    @Override
+    protected void onStop() {
+        super.onStop();
+        if (locationManager != null && gnssCallback != null) {
+            locationManager.unregisterGnssStatusCallback(gnssCallback);
+        }
     }
 }
