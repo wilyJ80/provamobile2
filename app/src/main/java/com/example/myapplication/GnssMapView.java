@@ -17,13 +17,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-public class MainActivity5 extends View {
+public class GnssMapView extends View {
     private GnssStatus gnssStatus=null;
     private int r;
     private int height, width;
     private Paint paint = new Paint();
 
-    public MainActivity5(Context context, @Nullable AttributeSet attrs) {
+    public GnssMapView(Context context, @Nullable AttributeSet attrs) {
         super(context, attrs);
     }
 
@@ -41,7 +41,7 @@ public class MainActivity5 extends View {
 
     public void newStatus(GnssStatus gnssStatus) {
         this.gnssStatus = gnssStatus;
-        invalidate();
+        postInvalidate();
     }
 
     private int computeXc(double x) {

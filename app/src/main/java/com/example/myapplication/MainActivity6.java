@@ -16,7 +16,7 @@ public class MainActivity6 extends AppCompatActivity {
     private static final int PERMISSION_REQUEST_LOCATION = 1;
     private LocationManager locationManager;
     private GnssStatus.Callback gnssCallback;
-    private MainActivity5 gnssView;
+    private GnssMapView gnssView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
