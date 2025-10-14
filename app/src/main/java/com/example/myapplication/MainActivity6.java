@@ -6,6 +6,8 @@ import android.content.pm.PackageManager;
 import android.location.GnssStatus;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.widget.CompoundButton;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,6 +22,7 @@ public class MainActivity6 extends AppCompatActivity {
     private GnssMapView gnssView;
     private TextView satellitesInViewTv;
     private TextView satellitesInFixTv;
+    private Switch fixToggle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +33,14 @@ public class MainActivity6 extends AppCompatActivity {
         gnssView = findViewById(R.id.GNSSViewid);
         satellitesInViewTv = findViewById(R.id.satellites_in_view);
         satellitesInFixTv = findViewById(R.id.satellites_in_fix);
+        fixToggle = findViewById(R.id.fix_toggle);
+
+        fixToggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                gnssView.setFilterSatellites(isChecked);
+            }
+        });
 
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, PERMISSION_REQUEST_LOCATION);
