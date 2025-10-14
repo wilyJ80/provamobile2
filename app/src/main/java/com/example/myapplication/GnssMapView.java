@@ -1,6 +1,7 @@
 package com.example.myapplication;
 
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
@@ -22,9 +23,20 @@ public class GnssMapView extends View {
 	private int r;
 	private int height, width;
 	private Paint paint = new Paint();
+	private int mStrokeColor;
 
 	public GnssMapView(Context context, @Nullable AttributeSet attrs) {
 		super(context, attrs);
+		TypedArray a = context.getTheme().obtainStyledAttributes(
+				attrs,
+				R.styleable.GnssMapView,
+				0, 0);
+
+		try {
+			mStrokeColor = a.getColor(R.styleable.GnssMapView_strokeColor, Color.BLUE);
+		} finally {
+			a.recycle();
+		}
 	}
 
 	@Override
@@ -58,7 +70,7 @@ public class GnssMapView extends View {
 
 		paint.setStyle(Paint.Style.STROKE);
 		paint.setStrokeWidth(5);
-		paint.setColor(Color.BLUE);
+		paint.setColor(mStrokeColor);
 
 		int radius = r;
 		canvas.drawCircle(computeXc(0), computeYc(0), radius, paint);
