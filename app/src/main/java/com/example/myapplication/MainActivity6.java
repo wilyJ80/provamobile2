@@ -6,6 +6,9 @@ import android.content.pm.PackageManager;
 import android.location.GnssStatus;
 import android.location.LocationManager;
 import android.os.Bundle;
+import android.widget.CompoundButton;
+import android.widget.RadioGroup;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,6 +23,8 @@ public class MainActivity6 extends AppCompatActivity {
     private GnssMapView gnssView;
     private TextView satellitesInViewTv;
     private TextView satellitesInFixTv;
+    private Switch fixToggle;
+    private RadioGroup constellationFilter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,6 +35,32 @@ public class MainActivity6 extends AppCompatActivity {
         gnssView = findViewById(R.id.GNSSViewid);
         satellitesInViewTv = findViewById(R.id.satellites_in_view);
         satellitesInFixTv = findViewById(R.id.satellites_in_fix);
+        fixToggle = findViewById(R.id.fix_toggle);
+        constellationFilter = findViewById(R.id.constellation_filter);
+
+        fixToggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                gnssView.setFilterSatellites(isChecked);
+            }
+        });
+
+        constellationFilter.setOnCheckedChangeListener(new RadioGroup.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(RadioGroup group, int checkedId) {
+                if (checkedId == R.id.all_constellations) {
+                    gnssView.setConstellationFilter(0);
+                } else if (checkedId == R.id.gps) {
+                    gnssView.setConstellationFilter(GnssStatus.CONSTELLATION_GPS);
+                } else if (checkedId == R.id.glonass) {
+                    gnssView.setConstellationFilter(GnssStatus.CONSTELLATION_GLONASS);
+                } else if (checkedId == R.id.beidou) {
+                    gnssView.setConstellationFilter(GnssStatus.CONSTELLATION_BEIDOU);
+                } else if (checkedId == R.id.galileo) {
+                    gnssView.setConstellationFilter(GnssStatus.CONSTELLATION_GALILEO);
+                }
+            }
+        });
 
         if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, PERMISSION_REQUEST_LOCATION);

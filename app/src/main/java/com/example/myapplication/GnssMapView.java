@@ -24,6 +24,8 @@ public class GnssMapView extends View {
 	private int height, width;
 	private Paint paint = new Paint();
 	private int mStrokeColor;
+	private boolean filterSatellites = false;
+	private int constellationFilter = 0; // 0 for all
 
 	public GnssMapView(Context context, @Nullable AttributeSet attrs) {
 		super(context, attrs);
@@ -37,6 +39,16 @@ public class GnssMapView extends View {
 		} finally {
 			a.recycle();
 		}
+	}
+
+	public void setFilterSatellites(boolean filter) {
+		this.filterSatellites = filter;
+		postInvalidate();
+	}
+
+	public void setConstellationFilter(int constellationFilter) {
+		this.constellationFilter = constellationFilter;
+		postInvalidate();
 	}
 
 	@Override
@@ -86,7 +98,13 @@ public class GnssMapView extends View {
 
 		if (gnssStatus != null) {
 			for (int i = 0; i < gnssStatus.getSatelliteCount(); i++) {
+				if (filterSatellites && !gnssStatus.usedInFix(i)) {
+					continue;
+				}
 				int constellation = gnssStatus.getConstellationType(i);
+				if (constellationFilter != 0 && constellation != constellationFilter) {
+					continue;
+				}
 				switch (constellation) {
 					case GnssStatus.CONSTELLATION_GPS:
 						paint.setColor(Color.BLUE);
