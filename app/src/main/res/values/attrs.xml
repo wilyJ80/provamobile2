@@ -1,0 +1,5 @@
+<resources>
+    <declare-styleable name="GnssMapView">
+        <attr name="strokeColor" format="color" />
+    </declare-styleable>
+</resources>

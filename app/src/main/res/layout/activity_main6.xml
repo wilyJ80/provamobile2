@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@+id/main"
+	android:layout_width="match_parent"
+	android:layout_height="match_parent"
+	tools:context=".MainActivity6">
+
+	<com.example.myapplication.GnssMapView
+		android:layout_width="match_parent"
+		android:layout_height="match_parent"
+		android:id="@+id/GNSSViewid"
+		app:strokeColor="#0FF0FA"
+	/>
+
+	<TextView
+		android:id="@+id/satellites_in_view"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_alignParentTop="true"
+		android:layout_centerHorizontal="true"
+		android:padding="16dp"
+		android:textColor="@android:color/holo_blue_light"
+		android:textSize="18sp"
+		tools:text="Visible Satellites: 0" />
+
+	<TextView
+		android:id="@+id/satellites_in_fix"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_below="@id/satellites_in_view"
+		android:layout_centerHorizontal="true"
+		android:padding="16dp"
+		android:textColor="@android:color/holo_blue_light"
+		android:textSize="18sp"
+		tools:text="Satellites in Fix: 0" />
+
+	<Switch
+		android:id="@+id/fix_toggle"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_alignParentBottom="true"
+		android:layout_alignParentStart="true"
+		android:layout_margin="16dp"
+		android:text="Show only satellites in fix" />
+
+	<RadioGroup
+		android:id="@+id/constellation_filter"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_alignParentBottom="true"
+		android:layout_alignParentEnd="true"
+		android:layout_margin="16dp"
+		android:orientation="vertical">
+
+		<RadioButton
+			android:id="@+id/all_constellations"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:checked="true"
+			android:text="All" />
+
+		<RadioButton
+			android:id="@+id/gps"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="GPS" />
+
+		<RadioButton
+			android:id="@+id/glonass"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="GLONASS" />
+
+		<RadioButton
+			android:id="@+id/beidou"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="BEIDOU" />
+
+		<RadioButton
+			android:id="@+id/galileo"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="GALILEO" />
+	</RadioGroup>
+
+</RelativeLayout>

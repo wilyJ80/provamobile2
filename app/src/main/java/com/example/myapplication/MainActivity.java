@@ -28,5 +28,11 @@ public class MainActivity extends AppCompatActivity {
             var intent = new Intent(getApplicationContext(), MainActivity3.class);
             startActivity(intent);
         });
+
+        Button button3 = (Button) findViewById(R.id.btn3);
+        button3.setOnClickListener(v -> {
+            var intent = new Intent(getApplicationContext(), MainActivity6.class);
+            startActivity(intent);
+        });
     }
 }
