@@ -45,4 +45,45 @@
 		android:layout_margin="16dp"
 		android:text="Show only satellites in fix" />
 
+	<RadioGroup
+		android:id="@+id/constellation_filter"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_alignParentBottom="true"
+		android:layout_alignParentEnd="true"
+		android:layout_margin="16dp"
+		android:orientation="vertical">
+
+		<RadioButton
+			android:id="@+id/all_constellations"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:checked="true"
+			android:text="All" />
+
+		<RadioButton
+			android:id="@+id/gps"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="GPS" />
+
+		<RadioButton
+			android:id="@+id/glonass"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="GLONASS" />
+
+		<RadioButton
+			android:id="@+id/beidou"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="BEIDOU" />
+
+		<RadioButton
+			android:id="@+id/galileo"
+			android:layout_width="wrap_content"
+			android:layout_height="wrap_content"
+			android:text="GALILEO" />
+	</RadioGroup>
+
 </RelativeLayout>
