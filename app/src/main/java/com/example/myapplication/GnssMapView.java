@@ -18,91 +18,91 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 public class GnssMapView extends View {
-    private GnssStatus gnssStatus=null;
-    private int r;
-    private int height, width;
-    private Paint paint = new Paint();
+	private GnssStatus gnssStatus = null;
+	private int r;
+	private int height, width;
+	private Paint paint = new Paint();
 
-    public GnssMapView(Context context, @Nullable AttributeSet attrs) {
-        super(context, attrs);
-    }
+	public GnssMapView(Context context, @Nullable AttributeSet attrs) {
+		super(context, attrs);
+	}
 
-    @Override
-    protected void onSizeChanged(int w, int h, int oldw, int oldh){
-        super.onSizeChanged(w, h, oldw, oldh);
-        width = w;
-        height = h;
-        if (width < height) {
-            r = (int) (width / 2 * 0.9);
-        } else {
-            r = (int) (height / 2 * 0.9);
-        }
-    }
+	@Override
+	protected void onSizeChanged(int w, int h, int oldw, int oldh) {
+		super.onSizeChanged(w, h, oldw, oldh);
+		width = w;
+		height = h;
+		if (width < height) {
+			r = (int) (width / 2 * 0.9);
+		} else {
+			r = (int) (height / 2 * 0.9);
+		}
+	}
 
-    public void newStatus(GnssStatus gnssStatus) {
-        this.gnssStatus = gnssStatus;
-        postInvalidate();
-    }
+	public void newStatus(GnssStatus gnssStatus) {
+		this.gnssStatus = gnssStatus;
+		postInvalidate();
+	}
 
-    private int computeXc(double x) {
-        return (int)(x+width/2);
-    }
+	private int computeXc(double x) {
+		return (int) (x + width / 2);
+	}
 
-    private int computeYc(double y) {
-        return (int)(-y+height/2);
-    }
+	private int computeYc(double y) {
+		return (int) (-y + height / 2);
+	}
 
-    @Override
-    protected void onDraw(@NonNull Canvas canvas) {
-        super.onDraw(canvas);
+	@Override
+	protected void onDraw(@NonNull Canvas canvas) {
+		super.onDraw(canvas);
 
-        paint.setStyle(Paint.Style.STROKE);
-        paint.setStrokeWidth(5);
-        paint.setColor(Color.BLUE);
+		paint.setStyle(Paint.Style.STROKE);
+		paint.setStrokeWidth(5);
+		paint.setColor(Color.BLUE);
 
-        int radius = r;
-        canvas.drawCircle(computeXc(0), computeYc(0), radius, paint);
-        radius = (int)(radius*Math.cos(Math.toRadians(45)));
-        canvas.drawCircle(computeXc(0), computeYc(0), radius, paint);
-        radius = (int)(radius*Math.cos(Math.toRadians(60)));
-        canvas.drawCircle(computeXc(0), computeYc(0), radius, paint);
+		int radius = r;
+		canvas.drawCircle(computeXc(0), computeYc(0), radius, paint);
+		radius = (int) (radius * Math.cos(Math.toRadians(45)));
+		canvas.drawCircle(computeXc(0), computeYc(0), radius, paint);
+		radius = (int) (radius * Math.cos(Math.toRadians(60)));
+		canvas.drawCircle(computeXc(0), computeYc(0), radius, paint);
 
-        canvas.drawLine(computeXc(0), computeYc(-r), computeXc(0), computeYc(r), paint);
-        canvas.drawLine(computeXc(-r), computeYc(0), computeXc(r), computeYc(0), paint);
+		canvas.drawLine(computeXc(0), computeYc(-r), computeXc(0), computeYc(r), paint);
+		canvas.drawLine(computeXc(-r), computeYc(0), computeXc(r), computeYc(0), paint);
 
-        paint.setStyle(Paint.Style.FILL);
+		paint.setStyle(Paint.Style.FILL);
 
-        if (gnssStatus!=null){
-            for (int i= 0; i<gnssStatus.getSatelliteCount();i++){
-                int constellation = gnssStatus.getConstellationType(i);
-                switch (constellation) {
-                    case GnssStatus.CONSTELLATION_GPS:
-                        paint.setColor(Color.BLUE);
-                        break;
-                    case GnssStatus.CONSTELLATION_GLONASS:
-                        paint.setColor(Color.RED);
-                        break;
-                    case GnssStatus.CONSTELLATION_BEIDOU:
-                        paint.setColor(Color.GREEN);
-                        break;
-                    case GnssStatus.CONSTELLATION_GALILEO:
-                        paint.setColor(Color.YELLOW);
-                        break;
-                    default:
-                        paint.setColor(Color.GRAY);
-                        break;
-                }
+		if (gnssStatus != null) {
+			for (int i = 0; i < gnssStatus.getSatelliteCount(); i++) {
+				int constellation = gnssStatus.getConstellationType(i);
+				switch (constellation) {
+					case GnssStatus.CONSTELLATION_GPS:
+						paint.setColor(Color.BLUE);
+						break;
+					case GnssStatus.CONSTELLATION_GLONASS:
+						paint.setColor(Color.RED);
+						break;
+					case GnssStatus.CONSTELLATION_BEIDOU:
+						paint.setColor(Color.GREEN);
+						break;
+					case GnssStatus.CONSTELLATION_GALILEO:
+						paint.setColor(Color.YELLOW);
+						break;
+					default:
+						paint.setColor(Color.GRAY);
+						break;
+				}
 
-                float az = gnssStatus.getAzimuthDegrees(i);
-                float el=gnssStatus.getElevationDegrees(i);
-                float x = (float) (r*Math.cos(Math.toRadians(el))*Math.sin(Math.toRadians(az)));
-                float y = (float) (r*Math.cos(Math.toRadians(el))*Math.cos(Math.toRadians(az)));
-                canvas.drawCircle(computeXc(x), computeYc(y), 10, paint);
-                paint.setTextAlign(Paint.Align.LEFT);
-                paint.setTextSize(30);
-                String satID = gnssStatus.getSvid(i)+"";
-                canvas.drawText(satID, computeXc(x)+10, computeYc(y)+10, paint);
-            }
-        }
-    }
+				float az = gnssStatus.getAzimuthDegrees(i);
+				float el = gnssStatus.getElevationDegrees(i);
+				float x = (float) (r * Math.cos(Math.toRadians(el)) * Math.sin(Math.toRadians(az)));
+				float y = (float) (r * Math.cos(Math.toRadians(el)) * Math.cos(Math.toRadians(az)));
+				canvas.drawCircle(computeXc(x), computeYc(y), 10, paint);
+				paint.setTextAlign(Paint.Align.LEFT);
+				paint.setTextSize(30);
+				String satID = gnssStatus.getSvid(i) + (gnssStatus.usedInFix(i) ? "(FIX)" : "");
+				canvas.drawText(satID, computeXc(x) + 10, computeYc(y) + 10, paint);
+			}
+		}
+	}
 }
